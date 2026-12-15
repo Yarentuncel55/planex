@@ -82,4 +82,25 @@ BP.TOUR_STEPS = [
 
  {splash:"outro",dur:8}
 ];
+
+/* Kısa özet (LinkedIn, ~70 sn): adres çubuğunda ?kisa=1 ile açılır */
+if(/[?&]kisa=1/.test(location.search)) BP.TOUR_STEPS = [
+ {splash:"intro",dur:4},
+ {h:"#/",grp:"Genel bakış",t:"Ana Dashboard",d:"Dört üretim sitesinin ciro, sipariş, üretim ve kritik durumları tek ekranda.",dur:6,
+  acts:[{at:1,ring:".kpi",len:2},{at:3.4,ring:"#cKarne",len:2.2}]},
+ {h:"#/site-ozet?s=A",grp:"Planlama",t:"Site Genel Bakış",d:"Termine uyum, hazır oranı ve bekleyen ürünler; site değiştirerek dört site.",dur:5,
+  acts:[{at:2.6,click:"[data-seg=site] button:nth-child(3)"}]},
+ {h:"#/hat-performans?s=A",grp:"Hatlar",t:"Hat Performansı",d:"Hat bazında üretim, hedef ve doluluk.",dur:5,acts:[{at:1.4,ring:"#hpTablo",len:3}]},
+ {h:"#/hat-performans",stay:1,grp:"Hatlar",t:"Hat Performansı · Duruş Analizi",d:"Duruşların nedene göre dağılımı ve pareto.",dur:4,acts:[{at:.6,click:sg("hpVw","durus")}]},
+ {h:"#/sira-uyumu?s=A",grp:"Hatlar",t:"Üretim & Sıra Uyumu",d:"Hatlar iş listesindeki sıraya uyuyor mu? Her hat için canlı.",dur:5,acts:[{at:1.4,ring:"#siraKartlar",len:3}]},
+ {h:"#/ihtiyac-plani",grp:"MRP",t:"Malzeme & Ambalaj İhtiyaç",d:"Açık + açılacak iş emri ihtiyacı; stok ve açık satınalma düşülür, açık veren kalem kırmızı.",dur:6,
+  acts:[{at:1.6,click:"#ihtTablo tbody tr:nth-child(1)"},{at:5.4,...close}]},
+ {h:"#/ihtiyac-plani",stay:1,grp:"MRP",t:"Malzeme & Ambalaj İhtiyaç · Ambalaj",d:"Aynı hesap ambalaj tipleri için.",dur:4,acts:[{at:.6,click:sg("ihTab","ambalaj")}]},
+ {h:"#/ie-hat",grp:"MRP",t:"İş Emri / Hat",d:"Stok hat sırasına göre tükenir; hangi işin malzemesiz kalacağı önceden görünür.",dur:5,acts:[{at:1.4,click:"#hatKartlar > *:nth-child(2)"}]},
+ {h:"#/siparis-durum",grp:"Karar Motoru",t:"Sipariş Durum",d:"“Bu sipariş ne zaman çıkar?” İş emri, sıra, malzeme ve tahmini çıkış tarihi tek sorguda.",dur:8,
+  acts:[{at:1,type:"#kmAra",text:"@KM",len:1.2},{at:2.6,click:"#kmBtn"},{at:2.75,js:"BP.kmSorgula&&BP.kmSorgula(BP.$('#kmAra').value)"},{at:4,ring:"#kmSonuc",len:3.6}]},
+ {h:"#/lot-takip",grp:"Takip",t:"Lot Takip",d:"Sipariş satırından iş emrine, stoğa alınan lota kadar zincir.",dur:5,acts:[{at:1.4,click:"#lotListe .lot-hd"}]},
+ {h:"#/stok-masasi",grp:"Stok",t:"Stok Masası",d:"Yaşlanan ve atıl stok için öneri ve aksiyon takibi.",dur:5},
+ {splash:"outro",dur:7}
+];
 })();
