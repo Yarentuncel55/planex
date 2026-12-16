@@ -316,3 +316,23 @@ table.t td.code{color:var(--blue);font-weight:600;font-family:"Cascadia Mono",Co
  .splash .ow{font-size:30px!important}.splash .cta{flex-direction:column;gap:8px;border-radius:16px;padding:12px;font-size:14px;margin-top:22px}.splash .cta b{font-size:14px;padding:8px 14px}
  .kpi:has(.rg) .l{padding-right:46px}
 }
+/* ---------- dikkat çekici imleç ---------- */
+.tour-cur{width:40px;height:40px;z-index:82;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45)) drop-shadow(0 0 2px rgba(0,0,0,.3))}
+.tour-halo{position:fixed;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;z-index:81;pointer-events:none;display:none;
+ background:radial-gradient(circle,rgba(255,214,0,.62) 0%,rgba(255,200,0,.38) 34%,rgba(255,170,0,.12) 58%,rgba(255,170,0,0) 72%);box-shadow:0 0 0 2px rgba(255,190,0,.55) inset}
+.tour-trail{display:none}
+.tour-trail i{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;z-index:80;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(255,200,0,.95),rgba(255,140,0,.35) 60%,rgba(255,140,0,0) 72%)}
+.tour-rip{width:58px;height:58px;margin:-29px 0 0 -29px;border:4px solid #ff5a36;box-shadow:0 0 18px rgba(255,90,54,.7),inset 0 0 12px rgba(255,90,54,.45);z-index:83}
+.tour-rip.r2{border-color:#ffc400;box-shadow:0 0 16px rgba(255,196,0,.7)}
+@media (max-width:780px){.tour-halo,.tour-trail{display:none!important}}
+/* ---------- soru-cevap kartları ---------- */
+.chap.qa .cno{color:#ffd84d}
+.chap.qa .cline{background:#ffd84d}
+.chap.qa .ctt{font-size:84px;letter-spacing:-2px;line-height:1.1;max-width:76vw}
+.chap.qa .cbig{font-size:78vh;color:rgba(255,216,77,.08);right:5vw;bottom:-16vh;letter-spacing:0;transform-origin:50% 60%}
+.chap .caret{display:inline-block;width:7px;height:.82em;background:#ffd84d;margin-left:10px;vertical-align:-6px;border-radius:2px}
+.chap.qa .csub{font-size:36px;color:#fff;font-weight:800;margin-top:34px;display:flex;align-items:center;letter-spacing:-.4px;transform-origin:0 50%}
+.chap .csub .ans{display:inline-flex;align-items:center;background:#0BA36B;color:#fff;border-radius:999px;padding:7px 18px;font-size:24px;font-weight:800;margin-right:16px;letter-spacing:.3px;box-shadow:0 6px 24px rgba(11,163,107,.45)}
+.qa-mode .tour-cap .grp{color:#5fe0a8}
+@media (max-width:780px){.chap.qa .ctt{font-size:32px;letter-spacing:-.5px;max-width:86vw}.chap.qa .csub{font-size:17px;margin-top:18px;flex-wrap:wrap;gap:6px}.chap .csub .ans{font-size:13px;padding:4px 10px;margin-right:8px}.chap.qa .cbig{font-size:46vh}}
+.chap .wq{white-space:nowrap;display:inline-block}
