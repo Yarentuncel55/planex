@@ -1,4 +1,4 @@
-/* PLANMERKEZ demo — rehberli tur senaryosu (video ile aynı).
+/* PLANEX demo — rehberli tur senaryosu (video ile aynı).
    stay:true olan adımlar aynı sayfada kalır (sekme / görünüm değişimi); numara artmaz. */
 (function(){
 const sg=(n,v)=>`[data-seg="${n}"] button[data-v="${v}"]`;
@@ -7,7 +7,7 @@ BP.TOUR_STEPS = [
  {splash:"intro",dur:5},
 
  /* ---------------- GENEL BAKIŞ */
- {h:"#/",grp:"Genel bakış",t:"Ana Dashboard",d:"Dört üretim sitesinin ciro, sipariş, üretim ve kritik durumları tek ekranda. Üstteki şerit, her veri kaynağının ne kadar güncel olduğunu gösterir.",dur:8.5,
+ {h:"#/",grp:"Genel bakış",t:"Ana Dashboard",d:"Tüm üretim sitelerinin ciro, sipariş, üretim ve kritik durumları tek ekranda. Veriler kaynak sistemlerden anlık gelir; üstteki şerit her kaynağın canlı durumunu gösterir.",dur:8.5,
   acts:[{at:1.2,ring:".kpi",len:2.4},{at:4,ring:"#cKarne",len:2.2},{at:6.4,scroll:"#cGunluk",len:1.4}]},
  {h:"#/",stay:1,grp:"Genel bakış",t:"Ana Dashboard · Özel stoklar",d:"Karantina, uygunsuz, rework, hurda ve şartlı kabul lokasyonlarındaki stok tutarı ve günlük seyri.",dur:5.5,
   acts:[{at:.2,js:"scrollTo(0,0)"},{at:1,click:sg("tab","ozel")}]},
@@ -15,7 +15,7 @@ BP.TOUR_STEPS = [
  /* ---------------- PLANLAMA */
  {h:"#/site-ozet?s=A",grp:"Planlama",t:"Site Genel Bakış",d:"Her sitenin içerideki siparişleri, termine uyumu, hazır oranı ve kalitede bekleyen ürünleri. Kutuya tıklayınca ilgili sipariş satırları açılır.",dur:8,
   acts:[{at:1.4,ring:"#kIcer",len:1.6},{at:3.4,click:"[data-act=gec]"},{at:6.4,...close}]},
- {h:"#/site-ozet",stay:1,grp:"Planlama",t:"Site Genel Bakış · dört site",d:"Aynı ekran A, B, C ve D siteleri için ayrı ayrı çalışır; üstten site değiştirilir.",dur:6.5,
+ {h:"#/site-ozet",stay:1,grp:"Planlama",t:"Site Genel Bakış · çok tesisli yapı",d:"Tek bir tesisle de birden fazla tesisle de çalışır; üstten site değiştirilir.",dur:6.5,
   acts:[{at:1,click:"[data-seg=site] button:nth-child(2)"},{at:2.8,click:"[data-seg=site] button:nth-child(3)"},{at:4.6,click:"[data-seg=site] button:nth-child(4)"}]},
  {h:"#/plan?s=A",grp:"Planlama",t:"Sipariş Bazlı Rezerv",d:"İçerideki her sipariş için o ürüne verilebilecek stok miktarlarını bulur: uygun lotlar üstte, koli / ambalaj kuralları otomatik.",dur:8,
   acts:[{at:1.6,click:"#planTablo tbody tr:nth-child(2)"},{at:6.4,...close}]},
@@ -31,7 +31,7 @@ BP.TOUR_STEPS = [
  {h:"#/sira-uyumu?s=A",grp:"Planlama · Hatlar",t:"Üretim & Sıra Uyumu · Canlı",d:"Hatlar iş listesindeki sıraya uyuyor mu? Yeşil sırasında, turuncu sıra dışı, kırmızı atlanmış işler — her hat için canlı.",dur:7,acts:[{at:1.6,ring:"#siraKartlar",len:3.6}]},
  {h:"#/sira-uyumu",stay:1,grp:"Planlama · Hatlar",t:"Üretim & Sıra Uyumu · Ay özeti",d:"Ay boyunca hat bazında sıra uyumu ve hedef gerçekleşmesi.",dur:5,acts:[{at:.8,click:sg("sqm","ay")}]},
  {h:"#/hat-durum?s=A",grp:"Planlama · Hatlar",t:"Hat Durum (Montaj · Aktarma · Ara ürün)",d:"Montaj, aktarma ve ara ürün hatlarının önümüzdeki 7 güne ait iş çizelgesi; iki saatte bir kendini yeniler.",dur:6.5,acts:[]},
- {h:"#/gunluk-uretim",grp:"Planlama · Hatlar",t:"Günlük Üretim & Duruş",d:"Her sabah hat bazında dünkü üretim ve duruşlar: üretim ERP'den, duruş nedenleri MES'ten.",dur:6},
+ {h:"#/gunluk-uretim",grp:"Planlama · Hatlar",t:"Günlük Üretim & Duruş",d:"Hat bazında günlük üretim ve duruşlar, her an güncel: üretim ERP'den, duruş nedenleri MES'ten.",dur:6},
  {h:"#/gunluk-uretim",stay:1,grp:"Planlama · Hatlar",t:"Günlük Üretim & Duruş · Site C",d:"Aynı rapor her site için ayrı sekmede.",dur:4.5,acts:[{at:.8,click:sg("gsite","C")}]},
  {h:"#/kapatilacak-ie?s=A",grp:"Planlama",t:"Kapatılacak İş Emirleri",d:"Tezgahta açık duran ama bağlı siparişi bitmiş iş emirlerini yakalar; ERP'yi temiz tutar.",dur:5.5},
  {h:"#/kapatilacak-ie",stay:1,grp:"Planlama",t:"Kapatılacak İş Emirleri · Kontrol et",d:"Bağlı satırların bir kısmı hâlâ açık olan iş emirleri — kapatmadan önce bakılması gerekenler.",dur:4.5,acts:[{at:.8,click:sg("kt","c")}]},
@@ -75,7 +75,7 @@ BP.TOUR_STEPS = [
  {h:"#/ayarlar/kullanicilar",grp:"Ayarlar",t:"Kullanıcılar ve Roller",d:"Yönetici / standart roller, pasife alma, şifre sıfırlama ve hesap geçmişi.",dur:5},
  {h:"#/ayarlar/kullanim",grp:"Ayarlar",t:"Kullanım İstatistikleri",d:"Kaç kişi, hangi ekranı, ne sıklıkla kullanıyor — günlük aktif kullanıcı ve saat dağılımı.",dur:5},
  {h:"#/ayarlar/oneriler",grp:"Ayarlar",t:"Öneriler",d:"Kullanıcıların her ekrandan gönderdiği öneri ve hata bildirimleri; durum ve cevapla takip edilir.",dur:4.5},
- {h:"#/ayarlar/veri",grp:"Ayarlar",t:"Veri Durumu",d:"Her raporun ne zaman üretildiği: güncel yeşil, 6 saatten eski turuncu, hata kırmızı. Tek tıkla yeniden üretilir.",dur:5.5},
+ {h:"#/ayarlar/veri",grp:"Ayarlar",t:"Veri Durumu",d:"Her veri kaynağının canlı durumu: güncel yeşil, gecikmeli turuncu, hata kırmızı. Tek tıkla yeniden çekilir.",dur:5.5},
  {h:"#/ayarlar/parametreler",grp:"Ayarlar",t:"Planlama Parametreleri",d:"Hangi lokasyon, sınıf ve ambalaj tipinin hesaba gireceği kod yazmadan yönetilir; her değişiklik günlüğe kaydedilir.",dur:6},
  {h:"#/ayarlar/hakkinda",grp:"Ayarlar",t:"Hakkında",d:"Sürüm bilgisi ve son değişiklikler.",dur:4},
  {h:"#/ayarlar/kilavuz",grp:"Ayarlar",t:"Kullanım Kılavuzu",d:"Her ekranın ne işe yaradığı ve nasıl kullanıldığı; sağ üstteki ? düğmesi buraya getirir.",dur:5},
@@ -86,9 +86,9 @@ BP.TOUR_STEPS = [
 /* Kısa özet (LinkedIn, ~70 sn): adres çubuğunda ?kisa=1 ile açılır */
 if(/[?&]kisa=1/.test(location.search)) BP.TOUR_STEPS = [
  {splash:"intro",dur:4},
- {h:"#/",grp:"Genel bakış",t:"Ana Dashboard",d:"Dört üretim sitesinin ciro, sipariş, üretim ve kritik durumları tek ekranda.",dur:6,
+ {h:"#/",grp:"Genel bakış",t:"Ana Dashboard",d:"Tüm sitelerin ciro, sipariş, üretim ve kritik durumları tek ekranda; veriler her an güncel.",dur:6,
   acts:[{at:1,ring:".kpi",len:2},{at:3.4,ring:"#cKarne",len:2.2}]},
- {h:"#/site-ozet?s=A",grp:"Planlama",t:"Site Genel Bakış",d:"Termine uyum, hazır oranı ve bekleyen ürünler; site değiştirerek dört site.",dur:5,
+ {h:"#/site-ozet?s=A",grp:"Planlama",t:"Site Genel Bakış",d:"Termine uyum, hazır oranı ve bekleyen ürünler; tek veya çok tesisli yapıya uyumlu.",dur:5,
   acts:[{at:2.6,click:"[data-seg=site] button:nth-child(3)"}]},
  {h:"#/hat-performans?s=A",grp:"Hatlar",t:"Hat Performansı",d:"Hat bazında üretim, hedef ve doluluk.",dur:5,acts:[{at:1.4,ring:"#hpTablo",len:3}]},
  {h:"#/hat-performans",stay:1,grp:"Hatlar",t:"Hat Performansı · Duruş Analizi",d:"Duruşların nedene göre dağılımı ve pareto.",dur:4,acts:[{at:.6,click:sg("hpVw","durus")}]},

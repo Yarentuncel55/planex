@@ -56,7 +56,7 @@ BP.route("/mrp-durum",{title:"MRP Genel Bakış",crumb:"MRP › Genel Bakış",r
   const form=[["F-K-01","Karışım reçetesi 01"],["F-K-02","Karışım reçetesi 02"],["F-K-03","Karışım reçetesi 03"],["F-K-04","Karışım reçetesi 04"],["F-K-05","Karışım reçetesi 05"]].map(([kod,ad])=>{const q=BP.rng("fr"+kod);const hft=q.int(12,60)*1000;const st=Math.round(hft*q.f(.4,2.6));return {kod,ad,st,hft,kap:st/hft,son:BP.addDays(T,-q.int(1,9))}});
 
   m.innerHTML=BP.ph("MRP Genel Bakış","Stok maliyeti, ambalaj durumu, kritik malzeme uyarıları ve bu haftanın satınalma hareketleri — MRP'nin günlük başlangıç ekranı.",
-     `<select class="sel"><option>Bugün · ${BP.d(T)} 07:30</option><option>Dün</option><option>Geçen hafta</option></select>`)+
+     `<select class="sel"><option>Canlı · anlık veri</option><option>Dün</option><option>Geçen hafta</option></select>`)+
    BP.links([["Malzeme & Ambalaj İhtiyaç","#/ihtiyac-plani","box"],["Sipariş Durum","#/siparis-durum","brain"],["Kanban","#/kanban","layers"],["Satınalma","#/satinalma","truck"],["İş Emri / Hat","#/ie-hat","factory"],["Montaj Hesabı","#/montaj","reel"]])+
    `<div class="g g5 mb">
     ${BP.kpi({l:"Toplam stok maliyeti",v:top,d:2,pre:"$",u:"M USD",hero:1,id:"kStokMal",s:`≈ ₺${n(top*KUR,0)} M<div class="msplit"><i style="width:${hmT/top*100}%;background:#fff" data-grow="x"></i><i style="width:${ambT/top*100}%;background:#F5A524"></i></div>Hammadde <b>%${n(hmT/top*100,0)}</b> · Ambalaj <b>%${n(ambT/top*100,0)}</b>`})}
@@ -132,7 +132,7 @@ BP.route("/ihtiyac-plani",{title:"Malzeme & Ambalaj İhtiyaç",crumb:"MRP › Ma
   const hfOpt=Array.from({length:8},(_,i)=>BP.week(BP.addDays(T,i*7)));
   const opt=(a,on)=>a.map(x=>{const [v,l]=Array.isArray(x)?x:[x,x];return `<option value="${esc(v)}" ${v===on?"selected":""}>${l}</option>`}).join("");
   m.innerHTML=BP.ph("Malzeme & Ambalaj İhtiyaç","Açık ve açılacak iş emirlerinin malzeme / ambalaj ihtiyacını stok ve SAS ile karşılaştırır; Net + SAS negatifse satınalma açığı vardır.",
-     `<select class="sel" id="ihArs"><option>Arşiv: güncel (${BP.dk(T)} 07:30)</option>${[1,2,3,7].map(d=>`<option>${BP.d(BP.addDays(T,-d))} 07:30</option>`).join("")}</select><button class="btn" id="ihYen">${BP.ic("refresh")}Veriyi yenile</button><button class="btn pri" id="ihXls">${BP.ic("dl")}Excel indir</button>`)+
+     `<select class="sel" id="ihArs"><option>Canlı veri (anlık)</option>${[1,2,3,7].map(d=>`<option>Arşiv: ${BP.d(BP.addDays(T,-d))} gün sonu</option>`).join("")}</select><button class="btn" id="ihYen">${BP.ic("refresh")}Veriyi yenile</button><button class="btn pri" id="ihXls">${BP.ic("dl")}Excel indir</button>`)+
    `<div class="card mb" data-fade><div class="bd">
      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
       ${BP.seg([["malzeme","Malzeme"],["ambalaj","Ambalaj"]],st.tab,"ihTab")}
@@ -189,7 +189,7 @@ BP.route("/ihtiyac-plani",{title:"Malzeme & Ambalaj İhtiyaç",crumb:"MRP › Ma
   [["fSinif","sinif"],["fYil","yil"],["fAy","ay"],["fHf","hafta"],["fGos","goster"],["fDur","durum"]].forEach(([id,k])=>$("#"+id,m).onchange=e=>{st[k]=e.target.value;draw()});
   $("#fAcik",m).onchange=e=>{st.acik=e.target.checked;draw()};
   $("#fSif",m).onclick=()=>{Object.assign(st,{sinif:"",yil:"",ay:"",hafta:"",goster:"t",durum:"",acik:false,ara:""});["fSinif","fYil","fAy","fHf","fDur"].forEach(i=>$("#"+i,m).value="");$("#fGos",m).value="t";$("#fAcik",m).checked=false;$("#ihtAra",m).value="";draw()};
-  $("#ihYen",m).onclick=()=>{BP.toast("ERP + BI ihtiyaç verisi yenileniyor… (demo)");setTimeout(()=>BP.toast("Veri güncel ✓ "+BP.dk(T)+" 07:30"),1300)};
+  $("#ihYen",m).onclick=()=>{BP.toast("ERP + BI ihtiyaç verisi yenileniyor… (demo)");setTimeout(()=>BP.toast("Veri güncel ✓ (canlı)"),1300)};
   $("#ihXls",m).onclick=()=>BP.toast(`İhtiyaç_${st.tab}_${st.site}_${BP.d(T)}.xlsx hazırlandı (demo)`);
   $("#ihArs",m).onchange=e=>BP.toast(e.target.selectedIndex?"Arşiv görünümü: "+e.target.value+" (demo)":"Güncel veriye dönüldü");
 }});
@@ -272,7 +272,7 @@ BP.route("/montaj",{title:"Montaj Hesabı",crumb:"MRP › Montaj Hesabı",render
   const neg=oz.filter(x=>x.net<0);
   m.innerHTML=BP.ph("Montaj Hesabı","Sökük gelen ambalaj takımlarının montajlı stokla birlikte iş emri ihtiyacını karşılayıp karşılamadığını kısa kod bazında hesaplar.",BP.seg([["oz","Kısa Kod Özeti"],["det","Ambalaj Bazlı Detay"]],"oz","dmV"))+
    `<div class="g g4 mb">
-    ${BP.kpi({l:"Kısa kod",v:oz.length,u:"kod",s:`<b>${det.length}</b> ambalaj kodu · 4 site`})}
+    ${BP.kpi({l:"Kısa kod",v:oz.length,u:"kod",s:`<b>${det.length}</b> ambalaj kodu · tüm siteler`})}
     ${BP.kpi({l:"Gelmesi gereken",v:neg.length,u:"kısa kod",c:"var(--red)",s:`Toplam eksik <b>${n(-sum(neg,x=>x.net))}</b> takım`})}
     ${BP.kpi({l:"Sökük stok",v:sum(det,x=>x.dem),u:"takım",c:"var(--orange)",s:`Montaj bekleyen · montajlı <b>${n(sum(det,x=>x.mon))}</b> adet`})}
     ${BP.kpi({l:"İş emri ihtiyacı",v:sum(det,x=>x.acik+x.acil),u:"adet",c:"var(--violet)",s:`Açık İE <b>${n(sum(det,x=>x.acik))}</b> · açılmamış <b>${n(sum(det,x=>x.acil))}</b>`})}
@@ -302,7 +302,7 @@ BP.route("/ambalaj-karsilastirma",{title:"Ambalaj Karşılaştırma",crumb:"MRP 
   const nd=k=>localStorage.getItem("bpnot:"+k+":t");
   m.innerHTML=BP.ph("Ambalaj Karşılaştırma","Siparişte istenen ambalaj ile iş emrine yazılan ambalaj / kutu / streç bilgisini karşılaştırır; farklı veya sonradan değişen kayıtları yakalar.",`<button class="btn" onclick="BP.toast('Ambalaj_Karsilastirma.xlsx hazırlandı (demo)')">${BP.ic("dl")}Excel</button>`)+
    `<div class="g g4 mb">
-    ${BP.kpi({l:"Karşılaştırılan satır",v:rows.length,u:"satır",s:`<b>${n(new Set(rows.map(x=>x.mus)).size)}</b> müşteri · 4 site`})}
+    ${BP.kpi({l:"Karşılaştırılan satır",v:rows.length,u:"satır",s:`<b>${n(new Set(rows.map(x=>x.mus)).size)}</b> müşteri · tüm siteler`})}
     ${BP.kpi({l:"Uyumlu",v:rows.filter(x=>x.tur==="Aynı").length/rows.length*100,pre:"%",c:"var(--green)",ring:rows.filter(x=>x.tur==="Aynı").length/rows.length*100,s:"Sipariş ve iş emri ambalajı aynı"})}
     ${BP.kpi({l:"Farklı",v:rows.filter(x=>F[2][2](x)).length,u:"satır",c:"var(--red)",s:`Ölçü <b>${rows.filter(x=>x.tur==="Ölçü farklı").length}</b> · marka <b>${rows.filter(x=>x.tur==="Marka farklı").length}</b>`})}
     ${BP.kpi({l:"Sonradan değişen",v:rows.filter(x=>x.deg).length,u:"satır",c:"var(--orange)",s:"İş emri açıldıktan sonra siparişte ambalaj değişti"})}
@@ -469,7 +469,7 @@ function kmShow(h,o,hits){const r=BP.rng("km"+o.no),s=o.site,ops=OPS[s],done=o.i
       <dt>Miktar</dt><dd>${n(o.mt)} m</dd><dt>Termin</dt><dd>${BP.d(o.termin)} <span class="muted">(hf ${o.hafta})</span></dd><dt>Durum</dt><dd>${BP.badge(o.durum,o.durum==="Normal"?"g":o.durum==="Termin Geçti"?"r":"o")}</dd></dl></div>
      ${others.length?`<div class="bd" style="border-top:1px solid var(--border);padding:9px 16px;font-size:12.5px"><span class="muted">Aynı önekle eşleşen diğer satırlar:</span> ${others.map(z=>`<button class="chipk" data-km="${z.slice(1)}">${z}</button>`).join(" ")}</div>`:""}</div>
    <div class="kmflow mb">${st.map((z,i)=>`<div class="kmst" style="--c:${cc(z.k)}" data-fade><h4><span class="no">${i+1}</span>${z.t}<span style="margin-left:auto">${BP.badge(z.k==="g"?"✓":z.k==="o"?"⚠":"✕",z.k)}</span></h4>${z.b}</div>`).join("")}</div>
-   <div class="kmv" style="background:${vc}" data-fade>${BP.ic(V[2])}<div><b class="t">${V[0]}</b>${V[3]}</div><div style="margin-left:auto;text-align:right;font-size:12.5px;opacity:.9">Karar motoru · ${BP.dk(T)} 07:30 verisi<br>Sıra, stok ve SAS tarihlerinden türetildi</div></div>`;
+   <div class="kmv" style="background:${vc}" data-fade>${BP.ic(V[2])}<div><b class="t">${V[0]}</b>${V[3]}</div><div style="margin-left:auto;text-align:right;font-size:12.5px;opacity:.9">Karar motoru · canlı veri<br>Sıra, stok ve SAS tarihlerinden türetildi</div></div>`;
   BP.animate(h)}
 BP.route("/siparis-durum",{title:"Sipariş Durum",crumb:"MRP › Karar Motoru › Sipariş Durum",render(m){
   const ex=["A","B","C","D","A"].map((s,i)=>D.siparisler(s).filter(x=>x.ie&&x.kalan>0)[i*3+2]).filter(Boolean).map(x=>x.no);

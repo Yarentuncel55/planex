@@ -23,11 +23,11 @@ BP.route("/",{title:"Ana Dashboard",crumb:"Ana Dashboard",render(m){
   const topCiro=sites.reduce((a,x)=>a+x.ciro,0), topTon=sites.reduce((a,x)=>a+x.ton,0);
   const gunler=[];for(let i=24;i>=0;i--){const d=BP.addDays(T,-i);if(d.getDay()!==0)gunler.push(d)}
   const gunluk=D.SITES.map(s=>({n:s,c:D.SITE_RENK[s],data:gunler.map(d=>{const q=BP.rng(s+d.getDate()+d.getMonth());return Math.round({A:62,B:78,C:10,D:26}[s]*q.f(.7,1.25))})}));
-  m.innerHTML=BP.ph("Planlama Kontrol Merkezi","Dört sitenin ciro, sipariş, üretim ve kritik durumları tek ekranda. Kutulara, çubuklara ve satırlara tıklayınca arkasındaki kayıtlar açılır.",
+  m.innerHTML=BP.ph("Planlama Kontrol Merkezi","Tüm sitelerin ciro, sipariş, üretim ve kritik durumları tek ekranda; tek veya çok tesisli yapıya uyumlu. Kutulara, çubuklara ve satırlara tıklayınca arkasındaki kayıtlar açılır.",
     BP.seg([["genel","Genel"],["ozel","Özel stoklar"]],"genel","tab")+`<select class="sel"><option>${BP.ayAd(T)} (bu ay)</option><option>${BP.ayAd(BP.addDays(T,-31))}</option><option>Son 3 ay yan yana</option></select>`)+
   `<div class="card mb" data-fade><div class="bd" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px"><b style="font-size:11px;letter-spacing:.7px;color:var(--textMute)">VERİ GÜVENİ</b>
-    ${[["ERP · Sipariş & stok","07:30","g"],["BI · İhtiyaç raporu","07:12","g"],["MES · Duruş","06:55","g"],["ERP · İş emri tahsis","07:30","g"],["Satınalma (SAS)","dün 22:10","o"],["Kur","09:00","g"]].map(([a,b,k])=>`<span class="bdg ${k}"><span class="dot" style="background:${k==="g"?"var(--green)":"var(--orange)"}"></span>${a} · ${b}</span>`).join("")}
-    <span class="muted" style="margin-left:auto;font-size:12px">Her sabah 07:00'de otomatik yenilenir</span></div></div>
+    ${[["ERP · Sipariş & stok","canlı","g"],["BI · İhtiyaç raporu","canlı","g"],["MES · Duruş","canlı","g"],["ERP · İş emri tahsis","canlı","g"],["Satınalma (SAS)","canlı","g"],["Kur","canlı","g"]].map(([a,b,k])=>`<span class="bdg ${k}"><span class="dot" style="background:${k==="g"?"var(--green)":"var(--orange)"}"></span>${a} · ${b}</span>`).join("")}
+    <span class="muted" style="margin-left:auto;font-size:12px">Kaynak sistemlerden anlık akar · her an güncel</span></div></div>
   <div id="pGenel">
   <div class="g g5 mb">
    ${BP.kpi({l:"Güncel ciro",v:topCiro,d:1,pre:"₺",u:"M",c:"var(--blue)",hero:1,s:`Ayın 1'inden bugüne · <b>▲ %${n(6.8,1)}</b> geçen aya göre`,act:"ciro",id:"kCiro"})}

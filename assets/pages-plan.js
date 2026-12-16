@@ -372,7 +372,7 @@ BP.route("/gunluk-uretim",{title:"Günlük Üretim & Duruş",crumb:"Planlama ›
   let s=SITE(q);const gunler=[];for(let i=1;gunler.length<10;i++){const d=BP.addDays(BP.today,-i);if(isG(d))gunler.push(d)}let gi=0;
   m.innerHTML=BP.ph("Günlük Üretim & Duruş","Seçilen günde her hattın ürettiği miktarı hedefle, çalışma ve duruş saatlerini nedenleriyle birlikte gösterir.",
     BP.seg(D.SITES.map(x=>[x,x]),s,"gsite")+`<select class="sel" id="guDay">${gunler.map((d,i)=>`<option value="${i}">${BP.d(d)} ${GUN[d.getDay()]}${i===0?" (son gün)":""}</option>`).join("")}</select>`)+
-   note("Üretim miktarları <b>ERP</b> üretim bildirimlerinden, duruş süre ve nedenleri <b>MES</b> kayıtlarından gelir. Gün 07:00 – 07:00 vardiya düzenine göre kapanır.","db")+`<div id="guB"></div>`;
+   note("Üretim miktarları <b>ERP</b> üretim bildirimlerinden, duruş süre ve nedenleri <b>MES</b> kayıtlarından gelir. Gün, vardiya düzenine göre kapanır.","db")+`<div id="guB"></div>`;
   function veri(){const d=gunler[gi];return D.hatVeri(s,0).map((h,i)=>{const r=BP.rng("gu"+s+BP.d(d)+i);const hedef=Math.round(h.hedef/25/10)*10;const ur=Math.round(hedef*r.f(.48,1.18));const calis=r.f(13.5,23.2),durus=24-calis;
     const w=NEDEN.map(()=>r.f(0,1)**2);const ws=w.reduce((a,b)=>a+b,0);const dur=Object.fromEntries(NEDEN.map(([k],j)=>[k,durus*w[j]/ws]));const ana=Object.entries(dur).sort((a,b)=>b[1]-a[1])[0][0];
     const br=birim(h.hat);return {hat:h.hat,br,ur,hedef,p:ur/hedef*100,kg:br==="kg"?ur:ur*kgm[s]*r.f(.7,1.3),calis,durus,dur,ana,key:s+BP.d(d)+h.hat}})}

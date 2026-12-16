@@ -1,4 +1,4 @@
-/* PLANMERKEZ demo — çekirdek: yönlendirme, menü, bileşenler, sahte veri.
+/* PLANEX demo — çekirdek: yönlendirme, menü, bileşenler, sahte veri.
    Bu dosyadaki TÜM veriler rastgele üretilmiş temsili verilerdir. */
 (function(){
 "use strict";
@@ -75,7 +75,7 @@ const P = {
  coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>'
 };
 BP.ic = (n,extra="")=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" ${extra}>${P[n]||P.info}</svg>`;
-BP.LOGO = (sz=40)=>`<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" class="lg" aria-label="PLANMERKEZ"><rect width="64" height="64" rx="15" fill="#0e1930"/><rect x="13" y="13" width="17" height="17" rx="4" fill="#2C74E0"/><rect x="34" y="13" width="17" height="17" rx="4" fill="#fff" opacity=".88"/><rect x="13" y="34" width="17" height="17" rx="4" fill="#fff" opacity=".88"/><rect x="34" y="34" width="17" height="17" rx="4" fill="#0BA36B"/><path d="M37.8 42.6l3.3 3.3 6.2-6.6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+BP.LOGO = (sz=40)=>`<svg viewBox="0 0 64 64" width="${sz}" height="${sz}" class="lg" aria-label="PLANEX"><defs><linearGradient id="pg${sz}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16294d"/><stop offset="1" stop-color="#0b1528"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#pg${sz})"/><line class="lb" x1="18" y1="18" x2="46" y2="46" stroke="#fff" stroke-opacity=".9" stroke-width="9" stroke-linecap="round" pathLength="1"/><line class="lb" x1="18" y1="46" x2="46" y2="18" stroke="#2C74E0" stroke-width="9" stroke-linecap="round" pathLength="1"/><circle class="ld" cx="32" cy="32" r="6.4" fill="#E23D36" stroke="#0f1d38" stroke-width="3"/></svg>`;
 
 /* ------------------------------------------------ SAHTE VERİ */
 const D = BP.D = {};
@@ -291,26 +291,27 @@ function render(){
   BP.closeDrawer();BP.anims=[];
   const main=$(".main");main.innerHTML="";window.scrollTo(0,0);
   const crumb=typeof def.crumb==="function"?def.crumb(BP.cur.q):def.crumb;
-  $(".crumb").innerHTML="PLANMERKEZ <span class='muted'>/</span> "+(crumb||"").replace(/([^›]+)$/,"<b>$1</b>");
-  document.title=(typeof def.title==="function"?def.title(BP.cur.q):def.title)+" · PLANMERKEZ Demo";
+  $(".crumb").innerHTML="PLANEX <span class='muted'>/</span> "+(crumb||"").replace(/([^›]+)$/,"<b>$1</b>");
+  document.title=(typeof def.title==="function"?def.title(BP.cur.q):def.title)+" · PLANEX Demo";
   setActive();def.render(main,BP.cur.q);BP.animate(main);
   $$(".nav .nv.on").forEach(n=>n.scrollIntoView({block:"nearest"}));
 }
 BP.render = render;
 BP.shell = ()=>{
-  document.body.innerHTML=`<aside class="side"><div class="brand">${BP.LOGO(40)}<div><div class="w">PLAN<b>MERKEZ</b></div><div class="s">HER ADIM PLANLI.</div></div></div>
+  document.body.innerHTML=`<aside class="side"><div class="brand">${BP.LOGO(40)}<div><div class="w">PLAN<b>EX</b></div><div class="s">PLANLA · İZLE · YÖNET.</div></div></div>
    <nav class="nav">${menuHTML(BP.MENU,0)}</nav>
    <div class="me"><div class="av">DK</div><div><div class="n">Demo Kullanıcı</div><div class="r">Planlama · Yönetici</div></div></div></aside>
-  <header class="topbar"><button class="tb" title="Menü">${BP.ic("menu")}</button><div class="crumb"></div><div class="sp"></div>
+  <div class="navbg"></div><header class="topbar"><button class="tb" id="btnMenu" title="Menü">${BP.ic("menu")}</button><div class="crumb"></div><div class="sp"></div>
    <span class="tb fx" title="Kur (temsili)">USD/TRY <b>${BP.n(43.18,2)}</b></span><span class="tb fx">EUR/TRY <b>${BP.n(50.62,2)}</b></span>
-   <span class="tb ok" title="Veri saati"><i></i>Veri ${BP.dk(BP.today)} · 07:30</span>
+   <span class="tb ok" title="Veriler kaynak sistemlerden anlık akar"><i></i>Canlı veri · her an güncel</span>
    <button class="tb" id="btnRef">${BP.ic("refresh")}Güncelle</button><button class="tb" id="btnTour" style="color:var(--red);border-color:#f3c3c0">${BP.ic("play")}Rehberli tur</button>
-   <button class="tb" title="Öneri" id="btnOneri">${BP.ic("bulb")}Öneri</button><button class="tb" id="btnTheme" title="Tema">${BP.ic("moon")}</button><button class="tb" title="Kılavuz" onclick="BP.go('#/ayarlar/kilavuz')">${BP.ic("help")}</button>
+   <button class="tb" title="Öneri" id="btnOneri">${BP.ic("bulb")}Öneri</button><button class="tb" id="btnTheme" title="Tema">${BP.ic("moon")}</button><button class="tb" id="btnHelp" title="Kılavuz" onclick="BP.go('#/ayarlar/kilavuz')">${BP.ic("help")}</button>
    <span class="clock" id="clk"></span></header>
   <main class="main"></main><div class="demo-ribbon">Demo · tüm veriler temsilidir</div>`;
   $(".nav").addEventListener("click",e=>{const n=e.target.closest(".nv");if(!n)return;const sub=n.nextElementSibling;
     if(e.target.closest(".car")&&sub&&sub.classList.contains("sub")){sub.classList.toggle("open");n.classList.toggle("open");return}
-    location.hash=n.dataset.h; if(sub&&sub.classList.contains("sub")){sub.classList.add("open");n.classList.add("open")}});
+    location.hash=n.dataset.h; if(sub&&sub.classList.contains("sub")){sub.classList.add("open");n.classList.add("open")}else document.body.classList.remove("navopen")});
+  $("#btnMenu").onclick=()=>document.body.classList.toggle("navopen");$(".navbg").onclick=()=>document.body.classList.remove("navopen");
   $("#btnTheme").onclick=()=>{document.documentElement.classList.toggle("dark");localStorage.setItem("bptema",document.documentElement.classList.contains("dark")?"d":"a");$("#btnTheme").innerHTML=BP.ic(document.documentElement.classList.contains("dark")?"sun":"moon")};
   $("#btnRef").onclick=()=>{BP.toast("Veri arka planda yenileniyor… (demo)");setTimeout(()=>{BP.toast("Veri güncel ✓");render()},1400)};
   $("#btnOneri").onclick=()=>BP.drawer("Öneri / hata bildirimi","Bulunduğunuz sayfa kendiliğinden eklenir ve yöneticiye iletilir.",`<div class="fld"><span>Sayfa</span><input class="inp" value="${BP.esc($(".crumb").textContent)}" disabled></div><div class="fld" style="margin-top:12px"><span>Öneriniz</span><textarea class="inp" style="height:140px;padding:10px" placeholder="Ne görmek istersiniz?"></textarea></div><button class="btn pri" style="margin-top:14px" onclick="BP.closeDrawer();BP.toast('Öneriniz iletildi (demo)')">Gönder</button>`);
@@ -321,6 +322,6 @@ BP.shell = ()=>{
 };
 BP.start = ()=>{BP.shell();render();
   if(!BP.rec&&!sessionStorage.getItem("bpwel")){sessionStorage.setItem("bpwel",1);const w=document.createElement("div");w.className="welcome";
-    w.innerHTML=`<div class="bx">${BP.LOGO(54)}<h2>PLANMERKEZ'e hoş geldiniz</h2><p>Üretim tesisleri için geliştirilmiş planlama, MRP ve üretim takip portalının <b>demo</b> sürümüdür. ERP, BI ve MES verisini tek ekranda birleştirir.</p><p>Bu sürümdeki <b>tüm rakamlar, kodlar, müşteri ve sipariş bilgileri rastgele üretilmiştir</b>; gerçek bir fabrikaya ait değildir.</p><div style="display:flex;gap:10px;margin-top:18px"><button class="btn pri big" id="wT">${BP.ic("play")}Rehberli turu başlat</button><button class="btn big" id="wX">Kendim gezeceğim</button></div></div>`;
+    w.innerHTML=`<div class="bx">${BP.LOGO(54)}<h2>PLANEX'e hoş geldiniz</h2><p>Üretim tesisleri için geliştirilmiş planlama, MRP ve üretim takip portalının <b>demo</b> sürümüdür. ERP, BI ve MES verisini tek ekranda birleştirir.</p><p>Bu sürümdeki <b>tüm rakamlar, kodlar, müşteri ve sipariş bilgileri rastgele üretilmiştir</b>; gerçek bir fabrikaya ait değildir.</p><div style="display:flex;gap:10px;margin-top:18px"><button class="btn pri big" id="wT">${BP.ic("play")}Rehberli turu başlat</button><button class="btn big" id="wX">Kendim gezeceğim</button></div></div>`;
     document.body.appendChild(w);$("#wX").onclick=()=>w.remove();$("#wT").onclick=()=>{w.remove();BP.tour&&BP.tour.start()}}};
 })();
